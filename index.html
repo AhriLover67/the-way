@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#07060a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>The Way</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ===== WORLD ===== -->
+    <div id="sky">
+      <div class="sky-light"></div>
+      <div id="clouds"></div>
+    </div>
+
+    <canvas id="world"></canvas>
+
+    <button id="cross" aria-label="Cross">
+      <span class="halo"></span>
+      <span class="rays"></span>
+      <svg viewBox="0 0 60 90" aria-hidden="true">
+        <defs>
+          <linearGradient id="crossGold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fffaf0"/>
+            <stop offset=".55" stop-color="#f6e2ad"/>
+            <stop offset="1" stop-color="#d9b25e"/>
+          </linearGradient>
+        </defs>
+        <path d="M26 0 H34 V22 H54 V30 H34 V90 H26 V30 H6 V22 H26 Z" fill="url(#crossGold)"/>
+      </svg>
+    </button>
+
+    <!-- ===== HUD ===== -->
+    <div id="day-label"></div>
+    <p id="phrase"></p>
+    <div id="toast"></div>
+    <div id="tag"></div>
+
+    <button id="to-today" aria-label="Today">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <div id="rebuild">
+      <button class="btn btn-gold" id="btn-rebuild"><span class="label">Rebuild</span></button>
+    </div>
+
+    <div id="controls" data-mode="none">
+      <div class="panel" data-panel="choose">
+        <button class="btn btn-build" id="btn-build"><span class="label">Build</span></button>
+        <button class="btn btn-destroy hold" id="btn-destroy"><span class="fill"></span><span class="label">Destroy</span></button>
+      </div>
+      <div class="panel" data-panel="hours">
+        <button class="chip" data-hours="8">8<small>h</small></button>
+        <button class="chip" data-hours="12">12<small>h</small></button>
+        <button class="chip" data-hours="16">16<small>h</small></button>
+      </div>
+      <div class="panel" data-panel="building">
+        <div class="progress"><span id="progress-bar"></span></div>
+        <div id="time-left"></div>
+      </div>
+    </div>
+
+    <div id="road-menu">
+      <button class="btn btn-build small" id="menu-build"><span class="label">Build</span></button>
+      <button class="btn btn-destroy small hold" id="menu-destroy"><span class="fill"></span><span class="label">Destroy</span></button>
+    </div>
+
+    <!-- ===== PRAYER ===== -->
+    <section id="prayer" class="overlay" aria-hidden="true">
+      <div class="p-glow"></div>
+      <div class="p-body">
+        <svg class="p-cross" viewBox="0 0 60 90" aria-hidden="true">
+          <path d="M26 0 H34 V22 H54 V30 H34 V90 H26 V30 H6 V22 H26 Z" fill="url(#crossGold)"/>
+        </svg>
+        <blockquote>Create in me a pure heart, O God, and renew a steadfast spirit within me.</blockquote>
+        <cite>Psalm 51:10</cite>
+        <div class="p-timer">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="track" cx="60" cy="60" r="56"/>
+            <circle class="arc" id="timer-arc" cx="60" cy="60" r="56"/>
+          </svg>
+          <span id="timer">7:00</span>
+        </div>
+      </div>
+      <button class="p-close" id="prayer-close" aria-label="Leave">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </button>
+    </section>
+
+    <!-- ===== INTRO ===== -->
+    <section id="intro" class="overlay">
+      <div class="i-mark">
+        <div class="i-glow"></div>
+        <svg class="i-cross" viewBox="0 0 60 90" aria-hidden="true">
+          <path class="solid" d="M26 0 H34 V22 H54 V30 H34 V90 H26 V30 H6 V22 H26 Z" fill="url(#crossGold)"/>
+          <path class="outline" d="M26 0 H34 V22 H54 V30 H34 V90 H26 V30 H6 V22 H26 Z"/>
+        </svg>
+      </div>
+      <h1 class="logo">The Way</h1>
+      <blockquote class="i-verse">A voice cries: &lsquo;In the wilderness prepare the way of the Lord; make straight in the desert a highway for our God.&rsquo;</blockquote>
+      <cite>Isaiah 40:3</cite>
+      <span class="i-hint"></span>
+    </section>
+
+    <div id="flash"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
