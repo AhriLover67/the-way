@@ -22,12 +22,14 @@
 | Version | Date | What changed |
 |---|---|---|
 | 1.0 | 2026-11-26 | First working build: intro (cross, logo, Isaiah 40:3), the Way (build with 8/12/16 h, destroy, scrollable 3D road history), cross → Rebuild → 7-minute prayer (Psalm 51:10) → gold restored road. |
+| 1.0 | 2026-12-03 | Stage 0 done (app unchanged): code on GitHub at [AhriLover67/the-way](https://github.com/AhriLover67/the-way), live at **https://ahrilover67.github.io/the-way/**. |
 
 ---
 
 ## Stage 0 — Setup
 
-- [ ] **0-A · Claude + GitHub.** Can we keep coding the app in Claude while uploading all progress to GitHub as we go? If yes, set up coding in Claude with the app hosted on GitHub at the same time.
+- [x] **0-A · Claude + GitHub.** Can we keep coding the app in Claude while uploading all progress to GitHub as we go? If yes, set up coding in Claude with the app hosted on GitHub at the same time.
+  - **Done 2026-12-03.** Repo: https://github.com/AhriLover67/the-way · Live app: https://ahrilover67.github.io/the-way/ (GitHub Pages, `main` branch, root folder). Every push to `main` updates the live app within a couple of minutes.
 
 ---
 

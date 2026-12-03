@@ -26,6 +26,11 @@ Before suggesting new features, read `IDEAS.md` so earlier thoughts aren't lost.
 - The road is a 3D-perspective canvas; every day is one segment and the history scrolls.
 - Segment states: building → pure (white stone), broken (burned, cracked), restored (gold, after the 7-minute prayer).
 
+## GitHub & hosting
+- Repo: `git@github.com:AhriLover67/the-way.git` (public). Live: https://ahrilover67.github.io/the-way/ via GitHub Pages from `main` / root.
+- Pushing to `main` publishes to the live app. Commit and push when the user asks, or as part of landing an update they asked for.
+- The GitHub CLI (`gh`) isn't installed; git over SSH works. Repo settings (Pages, etc.) are changed by the user on github.com.
+
 ## Testing
 - `index.html?demo` uses a separate save with sample history and fast time (1 build hour = 3 s, prayer = 20 s).
 - `index.html?skipintro` skips the intro.
